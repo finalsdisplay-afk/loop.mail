@@ -27,15 +27,7 @@ WHAT'S NEW
   puzzle, photo prompt, future postcard, bucket list, reaction test and confetti.
 - Existing Loop inbox, cards, demo wallet, bookings and boarding passes remain.
 
-ADMIN ACCESS
-Admin access is not granted to every user. First register/login to your Loop account.
-Stop the server with Ctrl+C, then run this command from the project folder:
-  python app.py --make-admin yourusername@loop.com
-Then restart normally:
-  python app.py
-Open http://127.0.0.1:5000/admin
-Only grant admin to an account you control. Do not expose the local admin page to the
-public internet without proper authentication, CSRF protection, HTTPS and hardening.
+
 
 REAL EXTERNAL EMAIL (OPTIONAL SMTP)
 Loop can send external email through an SMTP account when credentials are configured.
