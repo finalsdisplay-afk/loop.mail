@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Loop Universe{% endblock %}{% block content %}
+<div class="universe-hero"><div class="eyebrow">THE FUN SIDE OF LOOP</div><h1>Welcome to the Loop Universe 🌌</h1><p>Mini challenges, silly tools, creative corners and surprises. Your inbox is only the beginning.</p><div class="xp-pill">✦ {{ points }} XP earned</div><div class="universe-orb orb-one"></div><div class="universe-orb orb-two"></div></div>
+<div class="section-title"><div><div class="eyebrow">DAILY QUEST</div><h2>Today's mission</h2></div><span class="quest-reward">+25 XP</span></div><div class="quest-card"><div class="quest-icon">🧭</div><div><b>Explorer of the day</b><p>Open Loop Universe and claim today's adventure reward.</p></div><form method="post" action="{{ url_for('universe_claim') }}"><input type="hidden" name="challenge" value="Daily explorer"><button class="btn">Claim reward</button></form></div>
+<div class="section-title"><div><div class="eyebrow">20 LITTLE EXTRAS</div><h2>Your Loop playground</h2></div></div>
+<div class="play-grid">
+<div class="play-card"><i>🎡</i><b>Destination roulette</b><p>Can't pick a place? Spin for a surprise.</p><button data-spin class="outline">Spin the globe</button><strong id="destination-result"></strong></div>
+<div class="play-card"><i>🧠</i><b>Quick trivia</b><p id="trivia-question">Which city is home to the Eiffel Tower?</p><button class="outline" data-trivia>Reveal answer</button><strong id="trivia-answer"></strong></div>
+<div class="play-card"><i>🎨</i><b>Vibe generator</b><p>Get a random mood for your next adventure.</p><button class="outline" data-vibe>Generate my vibe</button><strong id="vibe-result"></strong></div>
+<div class="play-card"><i>🎲</i><b>Decision dice</b><p>Let fate make a tiny decision.</p><button class="outline" data-dice>Roll dice</button><strong id="dice-result"></strong></div>
+<div class="play-card"><i>💬</i><b>Compliment machine</b><p>A little positivity for your day.</p><button class="outline" data-compliment>Make my day</button><strong id="compliment-result"></strong></div>
+<div class="play-card"><i>🪄</i><b>Magic 8 Loop</b><p>Ask a yes-or-no question in your head.</p><button class="outline" data-magic>Ask Loop</button><strong id="magic-result"></strong></div>
+<div class="play-card"><i>🗳️</i><b>Community poll</b><p>Choose your dream cabin.</p><div class="poll-options"><button data-poll="Window seat">Window seat</button><button data-poll="Aisle seat">Aisle seat</button><button data-poll="First class">First class</button></div><strong id="poll-result">Cast your vote</strong></div>
+<div class="play-card"><i>⏱️</i><b>Focus sprint</b><p>Take a 60-second focus break.</p><strong id="focus-clock">01:00</strong><button class="outline" data-focus>Start focus</button></div>
+<div class="play-card"><i>🌈</i><b>Color mood</b><p>Change your Loop accent mood.</p><button class="outline" data-color>Surprise me</button><strong id="color-result">A fresh look</strong></div>
+<div class="play-card"><i>📝</i><b>Idea jar</b><p>Save a little idea in this browser.</p><input id="idea-input" placeholder="Write an idea…"><button class="outline" data-idea>Save idea</button><strong id="idea-result"></strong></div>
+<div class="play-card"><i>🔐</i><b>Secret phrase</b><p>Generate a fun phrase for your notes.</p><button class="outline" data-secret>Generate phrase</button><strong id="secret-result"></strong></div>
+<div class="play-card"><i>✈️</i><b>Airline picker</b><p>Choose a random airline from our collection.</p><button class="outline" data-airline>Pick an airline</button><strong id="airline-result">30 airlines in Loop Travel</strong></div>
+<div class="play-card"><i>🏅</i><b>Badge cabinet</b><p>Celebrate your Loop milestones.</p><strong>🌱 Newcomer · 💌 Pen pal · ✈️ Sky explorer</strong></div>
+<div class="play-card"><i>🎧</i><b>Soundtrack mood</b><p>Pick a soundtrack vibe for your trip.</p><button class="outline" data-sound>Pick my soundtrack</button><strong id="sound-result"></strong></div>
+<div class="play-card"><i>🧩</i><b>Micro puzzle</b><p>What has cities but no houses, forests but no trees?</p><button class="outline" data-puzzle>Show answer</button><strong id="puzzle-result"></strong></div>
+<div class="play-card"><i>📸</i><b>Photo prompt</b><p>Get a creative photo challenge.</p><button class="outline" data-photo>Give me a prompt</button><strong id="photo-result"></strong></div>
+<div class="play-card"><i>🪐</i><b>Future postcard</b><p>Imagine a postcard from your future self.</p><button class="outline" data-postcard>Create postcard</button><strong id="postcard-result"></strong></div>
+<div class="play-card"><i>🧭</i><b>Travel bucket list</b><p>Pick a destination to add to your dream list.</p><button class="outline" data-bucket>Add a dream destination</button><strong id="bucket-result"></strong></div>
+<div class="play-card"><i>⚡</i><b>Reaction test</b><p>Tap when the screen turns green.</p><button class="outline" data-reaction>Start reaction test</button><strong id="reaction-result"></strong></div>
+<div class="play-card"><i>🎉</i><b>Confetti moment</b><p>Celebrate absolutely anything.</p><button class="outline" data-confetti>Celebrate!</button><strong>Because why not?</strong></div>
+</div>
+<div class="section-title"><div><div class="eyebrow">YOUR HISTORY</div><h2>Recent achievements</h2></div></div><div class="panel event-list">{% for e in recent %}<div><b>{{ e.event }}</b><span>+{{ e.points }} XP · {{ e.created|datefmt }}</span></div>{% else %}<p>Your adventure log is empty. Claim your first daily quest!</p>{% endfor %}</div>
+{% endblock %}

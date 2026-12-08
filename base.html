@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Loop{% endblock %} · Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"><script defer src="{{ url_for('static',filename='app.js') }}"></script></head>
+<body data-auth="{{ 'yes' if user is defined and user else 'no' }}">
+{% if user is defined and user %}
+<div class="shell"><aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon">L</span>loop<span class="dot">.</span></a>
+<div class="nav-caption">WORKSPACE</div><nav>
+<a class="navitem {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><i>⌂</i> Overview</a>
+<a class="navitem {% if request.endpoint=='mail' and request.args.get('folder','inbox')=='inbox' %}active{% endif %}" href="{{ url_for('mail') }}"><i>✉</i> Inbox</a>
+<a class="navitem {% if request.endpoint=='compose' %}active{% endif %}" href="{{ url_for('compose') }}"><i>↗</i> Compose</a>
+<a class="navitem {% if request.endpoint=='mail' and request.args.get('folder')=='sent' %}active{% endif %}" href="{{ url_for('mail',folder='sent') }}"><i>➤</i> Sent</a></nav>
+<div class="nav-caption second">YOUR LOOP</div><nav>
+<a class="navitem {% if request.endpoint=='card' %}active{% endif %}" href="{{ url_for('card') }}"><i>▣</i> Loop Card</a>
+<a class="navitem {% if request.endpoint=='travel' %}active{% endif %}" href="{{ url_for('travel') }}"><i>✈</i> Book flights</a>
+<a class="navitem {% if request.endpoint=='bookings' %}active{% endif %}" href="{{ url_for('bookings') }}"><i>▤</i> My bookings</a>
+<a class="navitem {% if request.endpoint=='features' %}active{% endif %}" href="{{ url_for('features') }}"><i>✦</i> Loop Studio</a>
+<a class="navitem {% if request.endpoint=='universe' %}active{% endif %}" href="{{ url_for('universe') }}"><i>🎮</i> Loop Universe</a>
+<a class="navitem {% if request.endpoint=='friends' %}active{% endif %}" href="{{ url_for('friends') }}"><i>♧</i> Friends</a>
+<a class="navitem {% if request.endpoint=='profile' %}active{% endif %}" href="{{ url_for('profile') }}"><i>◎</i> My profile</a>
+{% if user.is_admin %}<a class="navitem {% if request.endpoint=='admin' %}active{% endif %}" href="{{ url_for('admin') }}"><i>⚙</i> Admin panel</a>{% endif %}</nav>
+<div class="side-bottom"><div class="profile"><span class="avatar">{{ {'comet':'☄️','pilot':'🧑‍✈️','fox':'🦊'}.get(user.avatar,'☄️') }}</span><div><b>{{ user.display_name or user.email.split('@')[0] }}</b><small>{{ user.email }}</small></div></div><a class="signout" href="{{ url_for('logout') }}">↪ Sign out</a></div></aside>
+<main class="main"><header class="topbar"><a class="mobile-brand" href="{{ url_for('dashboard') }}">loop<span>.</span></a><div class="top-spacer"></div><a class="credit-pill" href="{{ url_for('card') }}">◈ &nbsp;{{ "{:,}".format(user.balance) }} <small>LC</small></a><button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">◐</button><button class="command-trigger" id="command-trigger" title="Command palette · Ctrl K">⌘ K</button><a class="top-avatar" href="{{ url_for('profile') }}">{{ {'comet':'☄️','pilot':'🧑‍✈️','fox':'🦊'}.get(user.avatar,'☄️') }}</a></header>
+<div class="content">{% with notices=get_flashed_messages(with_categories=true) %}{% for kind,msg in notices %}<div class="flash {{ kind }}">{{ msg }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}<footer>Loop is a demo · Demo credits and bookings only · External email requires SMTP setup</footer></div></main></div><div class="command-overlay" id="command-overlay"><div class="command-box"><input id="command-input" placeholder="Jump to inbox, wallet, travel…"><div class="command-links"><a href="{{ url_for('dashboard') }}">Overview</a><a href="{{ url_for('mail') }}">Inbox</a><a href="{{ url_for('compose') }}">Compose</a><a href="{{ url_for('card') }}">Wallet</a><a href="{{ url_for('travel') }}">Travel</a><a href="{{ url_for('bookings') }}">Bookings</a><a href="{{ url_for('features') }}">Loop Studio</a><a href="{{ url_for('universe') }}">Loop Universe</a><a href="{{ url_for('friends') }}">Friends</a><a href="{{ url_for('profile') }}">Profile</a></div><small>ESC to close · Ctrl K to open</small></div></div>
+{% else %}
+{% with notices=get_flashed_messages(with_categories=true) %}{% for kind,msg in notices %}<div class="auth-notice flash {{ kind }}">{{ msg }}</div>{% endfor %}{% endwith %}
+{% block auth %}{% endblock %}
+{% endif %}</body></html>
